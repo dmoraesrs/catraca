@@ -47,8 +47,8 @@
     "F05": {
       "name": "Check-in e painel",
       "path": "docs/features/F05-checkin-painel",
-      "status": "pending",
-      "latest_eval_report": null
+      "status": "done",
+      "latest_eval_report": "docs/features/F05-checkin-painel/eval-report-20261206T140007Z.md"
     },
     "F06": {
       "name": "Cancelamento de evento",
