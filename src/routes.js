@@ -3,4 +3,5 @@ module.exports = () => [
   ['/', require('./routes/public')],
   ['/org', require('./routes/org').router],
   ['/org', require('./checkin').router],
+  ['/api/partner', require('./routes/partner')],
 ];

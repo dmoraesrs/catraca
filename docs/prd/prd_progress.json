@@ -41,8 +41,8 @@
     "F04": {
       "name": "API de parceiros",
       "path": "docs/features/F04-api-parceiros",
-      "status": "pending",
-      "latest_eval_report": null
+      "status": "done",
+      "latest_eval_report": "docs/features/F04-api-parceiros/eval-report-20261206T135454Z.md"
     },
     "F05": {
       "name": "Check-in e painel",
