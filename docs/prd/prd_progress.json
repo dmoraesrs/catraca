@@ -1,13 +1,60 @@
 {
   "project": "catraca",
   "prd": "docs/prd/PRD.md",
-  "waves": [["F01"], ["F02"], ["F03"], ["F04", "F05"], ["F06"]],
+  "waves": [
+    [
+      "F01"
+    ],
+    [
+      "F02"
+    ],
+    [
+      "F03"
+    ],
+    [
+      "F04",
+      "F05"
+    ],
+    [
+      "F06"
+    ]
+  ],
   "features": {
-    "F01": {"name": "Fundação: harness, banco, contas e acesso", "path": "docs/features/F01-fundacao", "status": "pending", "latest_eval_report": null},
-    "F02": {"name": "Eventos do organizador", "path": "docs/features/F02-eventos", "status": "pending", "latest_eval_report": null},
-    "F03": {"name": "Vitrine, compra e gateway de pagamento", "path": "docs/features/F03-compra", "status": "pending", "latest_eval_report": null},
-    "F04": {"name": "API de parceiros", "path": "docs/features/F04-api-parceiros", "status": "pending", "latest_eval_report": null},
-    "F05": {"name": "Check-in e painel", "path": "docs/features/F05-checkin-painel", "status": "pending", "latest_eval_report": null},
-    "F06": {"name": "Cancelamento de evento", "path": "docs/features/F06-cancelamento", "status": "pending", "latest_eval_report": null}
+    "F01": {
+      "name": "Fundação: harness, banco, contas e acesso",
+      "path": "docs/features/F01-fundacao",
+      "status": "done",
+      "latest_eval_report": "docs/features/F01-fundacao/eval-report-20261206T133237Z.md"
+    },
+    "F02": {
+      "name": "Eventos do organizador",
+      "path": "docs/features/F02-eventos",
+      "status": "pending",
+      "latest_eval_report": null
+    },
+    "F03": {
+      "name": "Vitrine, compra e gateway de pagamento",
+      "path": "docs/features/F03-compra",
+      "status": "pending",
+      "latest_eval_report": null
+    },
+    "F04": {
+      "name": "API de parceiros",
+      "path": "docs/features/F04-api-parceiros",
+      "status": "pending",
+      "latest_eval_report": null
+    },
+    "F05": {
+      "name": "Check-in e painel",
+      "path": "docs/features/F05-checkin-painel",
+      "status": "pending",
+      "latest_eval_report": null
+    },
+    "F06": {
+      "name": "Cancelamento de evento",
+      "path": "docs/features/F06-cancelamento",
+      "status": "pending",
+      "latest_eval_report": null
+    }
   }
 }

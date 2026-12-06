@@ -9,7 +9,7 @@ Convenções em `docs/features/README.md`.
 
 ## Quality gates
 
-- `./scripts/gates.sh` termina com código 0 e imprime o resumo do `node --test` com `fail 0`.
+- `./scripts/gates.sh` termina com código 0 e imprime o resumo do `node --test` com `pass` maior que zero e `fail 0`.
 
 ## Coverage Manifest
 
@@ -38,7 +38,7 @@ falha por conexão recusada e `docker ps --filter label=com.docker.compose.proje
 lista nada.
 
 **F01-04** (CLI). Quando roda `./scripts/gates.sh`; então termina com 0 e a saída mostra testes
-executados (`# pass` maior que zero e `# fail 0`).
+executados (linhas `ℹ pass N` com N > 0 e `ℹ fail 0`).
 
 **F01-05** (UI). Dado um visitante; quando envia `POST /signup` com nome, e-mail novo e senha; então é
 levado para a vitrine logado (o cabeçalho mostra o nome e "Sair"), `POST /logout` encerra a sessão e
