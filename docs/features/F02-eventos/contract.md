@@ -39,13 +39,16 @@ gestão mostra status "Publicado" e o botão "Publicar" some.
 edição com os dados do evento e, para rascunho, o botão "Publicar"; editar o nome por
 `POST /org/events/<id>` muda o nome exibido.
 
-**F02-06** (UI, Banco). Dado um evento de lotação 2 com 2 vagas ocupadas (pendente ou confirmado);
-quando A edita a lotação para 1; então 422 com "Lotação não pode ser menor que as vagas ocupadas (2)"
-e a lotação continua 2. Antes de F03 existir, o avaliador cria as vagas com
-`docker compose exec db psql -U catraca -c "INSERT INTO tickets ..."` (ver `docs/arquitetura.md`).
+**F02-06** (CLI). Antes de F03 não existe compra pela interface, e o avaliador não escreve no banco.
+Quando roda `./scripts/gates.sh`; então a saída tem `✔ reduzir_lotacao_abaixo_das_ocupadas_e_recusado`.
+O teste cria, pela própria aplicação de teste, um evento de lotação 2 com 2 vagas ocupadas (um
+pendente e um confirmado), envia a edição para lotação 1 pela tela e verifica 422 com "Lotação não pode
+ser menor que as vagas ocupadas (2)" e a lotação ainda 2 no banco. A mesma regra é exercitada de novo
+pela interface, com compras reais, no item F03-12.
 
-**F02-07** (UI). Dado o mesmo evento; quando A edita a lotação para 3; então a edição é aceita e a
-página mostra lotação 3.
+**F02-07** (CLI, UI). Quando roda `./scripts/gates.sh`; então a saída tem `✔ aumentar_lotacao_e_aceito`
+(evento de lotação 2 com 2 vagas ocupadas aceita a edição para 3). Pela interface, A edita a lotação de
+um evento para 3 e a página mostra "Lotação: 3".
 
 **F02-08** (UI). Dado um evento de A; quando B logado abre `/org/events`; então o evento de A não está
 na lista. Quando B abre `/org/events/<id do evento de A>`; então 404 com "Evento não encontrado" e o

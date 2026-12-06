@@ -29,8 +29,8 @@
     "F02": {
       "name": "Eventos do organizador",
       "path": "docs/features/F02-eventos",
-      "status": "pending",
-      "latest_eval_report": null
+      "status": "done",
+      "latest_eval_report": "docs/features/F02-eventos/eval-report-20261206T134047Z.md"
     },
     "F03": {
       "name": "Vitrine, compra e gateway de pagamento",

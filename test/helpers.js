@@ -66,3 +66,42 @@ const PARTICIPANT = 'participante@catraca.test';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 module.exports = { startApp, Client, ORG_A, ORG_B, PARTICIPANT, sleep, query };
+
+// Data no futuro em datetime-local (fuso do produto), N dias à frente.
+function futureLocal(days = 30) {
+  const d = new Date(Date.now() + days * 86400000 - 3 * 3600000);
+  return `${d.toISOString().slice(0, 10)}T21:00`;
+}
+
+// Cria um evento pela tela do organizador e devolve o id.
+async function createEvent(client, overrides = {}) {
+  const form = { name: 'Jazz no Porão', venue: 'Bar do Centro', startsAt: futureLocal(), capacity: '2', price: '100,00', ...overrides };
+  const res = await client.post('/org/events', form);
+  if (res.status !== 302) throw new Error(`criação falhou: ${res.status} ${res.text.slice(0, 300)}`);
+  return res.location.split('/').pop();
+}
+
+async function createPublishedEvent(client, overrides = {}) {
+  const id = await createEvent(client, overrides);
+  const res = await client.post(`/org/events/${id}/publish`, {});
+  if (res.status !== 302) throw new Error(`publicação falhou: ${res.status}`);
+  return id;
+}
+
+// Insere um ingresso direto no banco (para testar regras de vaga antes da compra existir).
+async function insertTicket(eventId, status = 'pending', priceCents = 10000) {
+  const { newTicketId, newTicketCode } = require('../src/ids');
+  const id = newTicketId();
+  const code = newTicketCode();
+  await query(
+    `INSERT INTO tickets (id, event_id, code, channel, buyer_email, price_cents, status, gateway_outcome, gateway_due_at)
+     VALUES ($1, $2, $3, 'api', 'fixture@example.com', $4, $5, 'decline', now() + interval '1 day')`,
+    [id, eventId, code, priceCents, status],
+  );
+  return { id, code };
+}
+
+module.exports.futureLocal = futureLocal;
+module.exports.createEvent = createEvent;
+module.exports.createPublishedEvent = createPublishedEvent;
+module.exports.insertTicket = insertTicket;
