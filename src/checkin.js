@@ -45,6 +45,9 @@ async function checkin(event, rawCode) {
 
 // Seção da página de gestão com o formulário de check-in.
 async function checkinSection(event) {
+  if (event.status === 'cancelled') {
+    return `<section class="card"><h2>Check-in</h2><p class="msg erro">${MESSAGES.cancelled}</p></section>`;
+  }
   return `<section class="card"><h2>Check-in</h2>
 <form method="post" action="/org/events/${esc(event.id)}/checkin">
 <label>Código do ingresso <input name="code" maxlength="20" autocomplete="off" required></label>

@@ -59,6 +59,7 @@ async function renderManage(req, res, { status = 200, flash = null, formErrors =
   for (const section of sections) extra.push(await section(e, req, ctx));
   const editable = e.status !== 'cancelled';
   const body = `${flash ? message(flash.text, flash.kind) : ''}
+${editable ? '' : message('Evento cancelado: não pode ser editado, republicado nem vender ingressos.', 'erro')}
 <section class="card"><p><strong>Status:</strong> <span data-status="${e.status}">${STATUS_LABEL[e.status]}</span></p>
 <p><strong>Local:</strong> ${esc(e.venue)} · <strong>Início:</strong> ${dateTime(e.starts_at)} ·
 <strong>Lotação:</strong> ${e.capacity} · <strong>Preço:</strong> ${money(e.price_cents)}</p>
