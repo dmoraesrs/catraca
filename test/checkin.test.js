@@ -84,6 +84,9 @@ test('codigo_de_outro_evento_e_invalido', async () => {
 test('organizador_b_nao_ve_painel_nem_faz_checkin_de_a', async () => {
   const id = await createPublishedEvent(orgA, { name: 'Segredo de A' });
   const c1 = await insertTicket(id, 'confirmed');
+  const panel = async () => (await orgA.get(`/org/events/${id}`)).text.match(/data-metric="[a-z]+">[^<]*/g);
+  const before = await panel();
+  assert.equal(before.length, 6);
   const page = await orgB.get(`/org/events/${id}`);
   const post = await checkin(orgB, id, c1.code);
   for (const res of [page, post]) {
@@ -94,4 +97,5 @@ test('organizador_b_nao_ve_painel_nem_faz_checkin_de_a', async () => {
   }
   const { rows } = await query('SELECT checked_in_at FROM tickets WHERE id = $1', [c1.id]);
   assert.equal(rows[0].checked_in_at, null);
+  assert.deepEqual(await panel(), before);
 });
