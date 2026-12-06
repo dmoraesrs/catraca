@@ -35,8 +35,8 @@
     "F03": {
       "name": "Vitrine, compra e gateway de pagamento",
       "path": "docs/features/F03-compra",
-      "status": "pending",
-      "latest_eval_report": null
+      "status": "done",
+      "latest_eval_report": "docs/features/F03-compra/eval-report-20261206T134634Z.md"
     },
     "F04": {
       "name": "API de parceiros",

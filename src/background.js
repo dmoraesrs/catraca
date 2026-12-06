@@ -1,5 +1,7 @@
-// Tarefas em segundo plano do processo. F03 registra aqui o laço do gateway simulado.
-const tasks = [];
+// Tarefas em segundo plano do processo.
+const { startGatewayLoop } = require('./gateway');
+
+const tasks = [startGatewayLoop];
 
 function start() {
   const stops = tasks.map((task) => task());
