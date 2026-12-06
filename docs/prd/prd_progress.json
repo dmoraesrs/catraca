@@ -53,8 +53,8 @@
     "F06": {
       "name": "Cancelamento de evento",
       "path": "docs/features/F06-cancelamento",
-      "status": "pending",
-      "latest_eval_report": null
+      "status": "done",
+      "latest_eval_report": "docs/features/F06-cancelamento/eval-report-20261206T140512Z.md"
     }
   }
 }

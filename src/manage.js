@@ -3,4 +3,5 @@
 module.exports = [
   require('./dashboard').dashboardSection,
   require('./checkin').checkinSection,
+  require('./cancel').cancelSection,
 ];
